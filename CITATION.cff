@@ -11,6 +11,10 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-24"
 license: MIT
-# After publication, remove the leading "# " and fill in:
-# repository-code: "[GITHUB PLACEHOLDER]"
-# doi: "[DOI PLACEHOLDER]"
+repository-code: "https://github.com/teknoquants/YANG-MILLS-EXISTENCE-AND-MASS-GAP-FOR-SU-2-AND-COMPACT-SIMPLE-GROUPS-IN-FOUR-DIMENSIONS"
+doi: "10.5281/zenodo.25604533"
+url: "https://doi.org/10.5281/zenodo.25604533"
+identifiers:
+  - type: url
+    value: "https://www.alphaxiv.org/abs/2612.yang-mills-existence-mass-gap"
+    description: "alphaXiv page"

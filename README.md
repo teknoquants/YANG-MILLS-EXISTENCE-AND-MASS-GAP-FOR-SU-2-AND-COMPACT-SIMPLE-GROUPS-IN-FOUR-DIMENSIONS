@@ -5,8 +5,9 @@
 Roger Cooperman ([ORCID](https://orcid.org/0009-0009-5011-2135)) and A.E. Petrunina V.V. ([ORCID](https://orcid.org/0009-0002-4595-736X))
 XISOSIS · Vienna · 24 December 2026
 
-- GitHub: [GITHUB PLACEHOLDER]
-- DOI: [DOI PLACEHOLDER]
+- GitHub: <https://github.com/teknoquants/YANG-MILLS-EXISTENCE-AND-MASS-GAP-FOR-SU-2-AND-COMPACT-SIMPLE-GROUPS-IN-FOUR-DIMENSIONS>
+- DOI: <https://doi.org/10.5281/zenodo.25604533>
+- alphaXiv: <https://www.alphaxiv.org/abs/2612.yang-mills-existence-mass-gap>
 
 ## What this paper is
 
