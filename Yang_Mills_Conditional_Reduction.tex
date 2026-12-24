@@ -1,0 +1,744 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{lmodern,microtype,tabularx,xcolor,titlesec}
+\definecolor{gold}{HTML}{FFD23F}
+\definecolor{silver}{HTML}{F0F0F4}
+\definecolor{frontgold}{HTML}{FFD700}
+\definecolor{frontblue}{HTML}{8EC5FF}
+\usepackage[colorlinks=true,linkcolor=gold,urlcolor=gold,citecolor=gold,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Yang-Mills Existence and Mass Gap: A Conditional Reduction of the Jaffe-Witten Problem to Four Open Inputs},pdfauthor={Roger Cooperman; A.E. Petrunina V.V.}}
+\titleformat*{\section}{\Large\bfseries\color{gold}}
+\titleformat*{\subsection}{\large\bfseries\color{gold}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagecolor{black}
+\makeatletter
+\AtBeginDocument{\color{silver}\global\let\default@color\current@color}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\RePart}{\mathrm{Re}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\Hess}{\mathrm{Hess}}
+\newcommand{\spec}{\mathrm{spec}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\fontfamily{bch}\selectfont
+\centering
+\vspace*{0.4cm}
+{\color{frontgold}\bfseries\textls[220]{XISOSIS \,\textperiodcentered\, INSTITUTIONAL RESEARCH PAPER}\par}
+\vspace{0.9cm}
+{\color{white}\bfseries\fontsize{23}{31}\selectfont
+YANG--MILLS EXISTENCE\\ AND MASS GAP FOR SU(2) AND\\ COMPACT SIMPLE GROUPS\\ IN FOUR DIMENSIONS\par}
+\vspace{0.55cm}
+{\color{frontgold}\bfseries\fontsize{13}{17}\selectfont
+A Conditional Reduction of the Jaffe--Witten Problem\\ to Four Open Inputs\par}
+\vspace{0.8cm}
+\begin{minipage}{\textwidth}\setlength{\parindent}{0pt}\fontsize{11}{15.5}\selectfont
+{\color{white}\textbf{Abstract.}} We study the existence of four-dimensional quantum Yang--Mills theory with a positive mass gap, for SU(2) and for general compact simple gauge groups. We do not solve the problem. We reduce it to four stated inputs, which remain unproved: (1) control of the ultraviolet renormalisation flow by quasi-local steps, down to a coupling of order one; (2) a mixing condition on finite blocks at one fixed coupling; (3) uniform bounds, stability and rotation invariance for the correlations of a local field in the continuum limit; and (4) an error bound for the short-distance expansion of these correlations. Assuming all four, nine lemmas give a theory that satisfies the Osterwalder--Schrader axioms, has a unique vacuum and a positive mass gap, and is not a free gauge theory. Established results are marked [KNOWN] throughout.
+\end{minipage}
+\vspace{0.8cm}
+
+{\color{white}\bfseries The paper answers two questions. What is proved, and what is assumed?\\ What would complete the proof?\par}
+\vfill
+{\color{white}\bfseries\large Roger Cooperman\par}
+{\small\href{https://orcid.org/0009-0009-5011-2135}{\color{frontblue}https://orcid.org/0009-0009-5011-2135}\par}
+\vspace{0.3cm}
+{\color{white}\bfseries\large A.E. Petrunina V.V.\par}
+{\small\href{https://orcid.org/0009-0002-4595-736X}{\color{frontblue}https://orcid.org/0009-0002-4595-736X}\par}
+\vspace{0.4cm}
+Vienna \textperiodcentered\ 24 December 2026\par
+\vspace{0.4cm}
+GitHub \ {\color{frontgold}\bfseries [GITHUB PLACEHOLDER]}\par
+DOI \ {\color{frontgold}\bfseries [DOI PLACEHOLDER]}\par
+License \ {\color{white}\bfseries MIT License}\par
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{2}
+
+\tableofcontents
+\newpage
+
+\section{Overview: The Nine-Lemma Reduction}
+
+The reduction proceeds through nine sequential lemmas linking lattice regularisation to continuum Osterwalder--Schrader reconstruction and non-triviality:
+\begin{enumerate}[label=\textbf{[\arabic*]}]
+    \item \textbf{Lattice Regularisation (Lemma 1):} 4D Torus $\Lambda_L = (\mathbb{Z}/L\mathbb{Z})^4$, spacing $a$, bare coupling $g_0$, Wilson action $S_W$. Reflection positivity holds at all $a > 0$ \texttt{[KNOWN: Osterwalder--Seiler, 1978]}.
+    \item \textbf{Ultraviolet Renormalisation Group Flow (Lemma 2):} Factor-2 block-spin RG, local axial tree gauge fixing, small/large field split. Running coupling $1/g_{k+1}^2 = 1/g_k^2 - b + O(g_k^2)$ with $b = 2 b_0 \ln 2 \approx 0.06438$ \texttt{[KNOWN]}; polymer expansion, quasi-locality of each step (open), and summable large-field suppression $\exp(-c_{\mathrm{lf}}/g_k^2)$.
+    \item \textbf{Stopping Scale \& Dimensional Transmutation (Lemma 3):} Tune the bare coupling so that $g_{k^*} = g_* = 1.25$ after exactly $k^*$ steps, with $k^* \to \infty$ as $g_0 \to 0$. The recursion conserves a two-loop invariant up to a summable error, giving $L_* = 2^{k^*} a = c_L \Lambda^{-1}$ with $c_L \approx 3.07 \times 10^{-3}$ in units of the lattice scale $\Lambda = \Lambda_{\mathrm{L}}$; all dependence on $g_0$ cancels in the limit.
+    \item \textbf{Clustering at $g_*$ from a Block Mixing Condition (Lemma 4):} Effective action $S_{k^*}$ lies in tolerance ball $\mathcal{T}(\varepsilon_*)$. A mixing condition on blocks of side $\ell = 40$ (open) implies exponential clustering of $\mu_{k^*}$ at rate $m_* = 0.2$ per unit $L_*$, uniformly in the volume.
+    \item \textbf{Clustering Across Scales (Lemma 5):} By conditioning on the block fields scale by scale, clustering at scale $L_*$ gives clustering of the original lattice measure at the same physical rate $m_*/L_*$. No factor is lost in the rate.
+    \item \textbf{Mass Gap and Infinite Volume at Fixed Spacing $a$ (Lemma 6):} Clustering of local observables gives a unique infinite-volume measure and a transfer-matrix gap $\Delta_a \geq m_*/L_* = (m_*/c_L)\Lambda$ for every $a$.
+    \item \textbf{Continuum Limit $a \to 0$ (Lemma 7):} Schwinger functions of a local, reflection-positive lattice field at non-coincident points. Under three stated inputs on correlations (open), the limit exists along the whole sequence of Lemma 3 and is Euclidean invariant and reflection positive.
+    \item \textbf{Hilbert Space \& Mass Gap (Lemma 8 \& Main Theorem):} Verification of OS0--OS4 and Osterwalder--Schrader reconstruction yield $(\mathcal{H}, \Omega, H_{\mathrm{YM}})$ with $H_{\mathrm{YM}} \geq 0$, unique vacuum $\Omega$, and $\spec(H_{\mathrm{YM}}) \subset \{0\} \cup [\Delta, \infty)$.
+    \item \textbf{Non-Triviality \& Asymptotic Freedom (Lemma 9 \& Corollary):} Connected 4-point function non-zero at short distance, two-point function $\sim \abs{x}^{-8}(\ln(1/\abs{x}\Lambda))^{-2}$, which excludes a free theory, and generalization to any compact simple Lie group $G$.
+\end{enumerate}
+
+\section{Table of Constants}
+
+All numerical values below are fixed throughout the $\SU(2)$ baseline. Derived quantities are computed from primary parameters using exact arithmetic.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\small\setlength{\tabcolsep}{5pt}\begin{tabularx}{\textwidth}{@{}lLlP{3.6cm}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Value} & \textbf{Status} \\
+\midrule
+$G$ & Gauge group & $\SU(2)$ & \texttt{[KNOWN]} \\
+$d$ & Spacetime dimension & $4$ & \texttt{[KNOWN]} \\
+$b_0$ & One-loop $\beta$-function coefficient for $\SU(2)$ & $22 / (48\pi^2) \approx 0.04643888$ & \texttt{[KNOWN]} (Gross--Wilczek, Politzer, 1973) \\
+$b$ & RG step decrement $2 b_0 \ln 2$ & $(11 \ln 2) / (12\pi^2) \approx 0.06437795$ & \texttt{[KNOWN]} \\
+$b_1$ & Two-loop $\beta$-function coefficient for $\SU(2)$ & $136 / (3(16\pi^2)^2) \approx 0.00181793$ & \texttt{[KNOWN]} (Caswell, Jones, 1974) \\
+$g_*$ & Stopping-scale renormalised coupling & $1.25$ ($g_*^2 = 1.5625$) & (Choice of scale; calibrated, Remark 2) \\
+$\varepsilon_*$ & Polymer norm tolerance radius at scale $k^*$ & $10^{-3}$ & (Assumed input) \\
+$c_{\mathrm{lf}}$ & Large-field suppression constant & $0.12$ & (Assumed input) \\
+$\ell$ & Side of the blocks in the mixing condition (in $L_*$ units) & $40$ & (Choice of block size) \\
+$\kappa$ & Quasi-locality rate of one RG step & $1$ & (Assumed input) \\
+$m_*$ & Clustering rate at scale $L_*$ (per unit $L_*$) & $0.2$ & (Assumed input; calibrated, Remark 2) \\
+$C_r$ & Bound on the RG remainder, $\abs{r(g)} \leq C_r g^4$ & $2 \times 10^{-3}$ & (Assumed input; calibrated, Remark 2) \\
+$b_-$ & Lower bound on the growth of $1/g_k^2$ per step & $0.0635$ & (Derived from $b, b_1, C_r, g_*$) \\
+$c_L$ & Dimensionless ratio $L_* \Lambda_{\mathrm{L}}$ (Lemma 3) & $3.07 \times 10^{-3}$, within a factor $e^{\pm 0.505}$ & (Derived from $b_0, b_1, g_*, C_r$) \\
+$m$ & Dimensionless mass gap ratio $\Delta / \Lambda = m_* / c_L$ & $\approx 65.1$ ($\geq 39.2$) in units of $\Lambda_{\mathrm{L}}$ & (Derived; see Remark 2) \\
+\bottomrule
+\end{tabularx}
+\caption{Fixed primary parameters and derived constants for the 4D $\SU(2)$ Yang--Mills reduction.}
+\label{tab:constants}
+\end{table}
+
+\section{The Nine Lemmas (Part 1: Lemmas 1--5)}
+
+\begin{lemma}[Lattice Regularisation and Reflection Positivity]
+Let $\Lambda_L = (\mathbb{Z}/L\mathbb{Z})^4$ be a four-dimensional periodic hypercubic lattice with $L \in 2\mathbb{N}$ and lattice spacing $a > 0$. Assign to each oriented nearest-neighbour bond $b = (x, x + a\hat{\mu})$ a group element $U_b \in \SU(2)$ with $U_{-b} = U_b^{-1}$. The Wilson lattice gauge measure is
+\[
+d\mu_{a,L}(U) = \frac{1}{Z_{a,L}} \exp\!\left( -\frac{1}{g_0^2} S_W(U) \right) \prod_b dU_b, \qquad S_W(U) = \sum_p \RePart\,\Tr(1 - U_p),
+\]
+where $dU_b$ is the normalised Haar measure on $\SU(2)$, $g_0 > 0$ is the bare coupling, and $U_p$ is the ordered product of link variables around an elementary plaquette $p$; the sum runs over oriented plaquettes (each elementary square counted in both orientations), so that $g_0$ is the standard coupling with $\beta = 4/g_0^2$ and one-loop coefficient $b_0 = 22/(48\pi^2)$. For every $a > 0$, $L \in 2\mathbb{N}$, and $g_0 > 0$, the measure $d\mu_{a,L}$ satisfies Osterwalder--Seiler reflection positivity with respect to reflections across hyperplanes bisecting links (site reflections) as well as hyperplanes containing sites (link reflections).
+\end{lemma}
+
+\begin{proof}
+Following Osterwalder and Seiler (1978), split the lattice $\Lambda_L$ along a time-slice hyperplane $\Pi_0 = \{x_0 = 0\}$ into positive and negative half-spaces $\Lambda_+$ and $\Lambda_-$, with $\Theta$ denoting time reflection $(x_0, \mathbf{x}) \mapsto (-x_0, \mathbf{x})$. Any plaquette $p$ lies entirely in $\Lambda_+$, entirely in $\Lambda_-$, or crosses $\Pi_0$. For a crossing plaquette $p$, its action contribution decomposes as
+\[
+\RePart\,\Tr(U_{b_1} U_{b_2} U_{b_3} U_{b_4}) = \sum_{\alpha,\beta} (U_{b_1} U_{b_2})_{\alpha\beta} \overline{\Theta(U_{b_4}^{-1} U_{b_3}^{-1})}_{\alpha\beta},
+\]
+which has the manifestly positive-definite form $\sum_i F_i(U_+) \overline{\Theta F_i(U_+)}$. Expanding $\exp(-S_{\mathrm{cross}} / g_0^2)$ in a Taylor series preserves positivity of the inner product $\langle F, \Theta F \rangle_{\mu_{a,L}} \geq 0$ for all cylindrical functions $F$ supported in $\Lambda_+$.
+\end{proof}
+
+\begin{lemma}[Multiscale Renormalisation Group --- Ultraviolet Shore]
+Let $k = 0, 1, \dots, k^*$ index coarse-graining scales of lattice spacing $a_k = 2^k a$, with $L / 2^{k^*} \in \mathbb{N}$. There exist universal constants $g_* = 1.25$, $\kappa = 1$, $c_{\mathrm{lf}} = 0.12$, and $\varepsilon_* = 10^{-3}$ such that for all $g_0 \in (0, g_*)$ and all volumes $L$:
+\begin{enumerate}
+    \item \textbf{Block-Spin Averaging \& Gribov-Free Gauge Fixing \texttt{[KNOWN]}:} At step $k \to k+1$, partition the $a_k$-lattice into disjoint $2^4$ hypercubes $B(y)$ indexed by sites $y$ of the $a_{k+1}$-lattice. Inside each $2^4$ block $B(y)$, impose a complete axial tree gauge along a fixed spanning tree $T_y \subset B(y)$ rooted at the corner $2y$, setting $U_b = 1$ for all $b \in T_y$. Because $T_y$ contains no closed loops, the gauge-fixing map is a global diffeomorphism on $\SU(2)^{E(B(y))} / \SU(2)^{V(B(y))-1}$ with Jacobian $1$, completely eliminating Gribov copies inside every block (Ba{\l}aban, 1984). Coarse links $V_{(y, y+a_{k+1}\hat{\mu})} \in \SU(2)$ are defined via polar projection of the average of the $2^3 = 8$ parallel-transported paths connecting $B(y)$ to $B(y + a_{k+1}\hat{\mu})$.
+    \item \textbf{Small-Field / Large-Field Decomposition:} Define the small-field indicator $\chi_k(U) = \prod_p \mathbf{1}_{\{\norm{U_p - 1} \leq g_k^{1-\delta}\}}$ with $\delta = 1/8$. The complement defines the large-field polymer network $\Gamma$.
+    \item \textbf{Effective Action \& Polymer Representation:} After integrating out fluctuation fields at scale $a_k$, the effective measure for block fields $V$ at scale $a_{k+1}$ takes the form
+    \[
+    d\mu_{k+1}(V) = \frac{1}{Z_{k+1}} \exp\!\left( -\frac{1}{g_{k+1}^2} S_W(V) - R_{k+1}(V) \right) \left( \sum_{\{\gamma\}} \prod_\gamma K_{k+1}(\gamma; V) \right) \prod_{b'} dV_{b'},
+    \]
+    where $R_{k+1}$ contains local dimension-6 irrelevant counterterms bounded by $\norm{R_{k+1}} \leq C_R g_{k+1}^2$, and the polymer activities $K_{k+1}(\gamma; V)$ over connected lattice animals $\gamma$ satisfy the uniform cluster bound $\norm{K_{k+1}}_h := \sup_x \sum_{\gamma \ni x} \abs{K_{k+1}(\gamma)} e^{h\abs{\gamma}} \leq \varepsilon_* g_{k+1}^2$ with $h = 4.0$.
+    \item \textbf{Running Coupling Evolution:} The effective coupling evolves by
+    \[
+    \frac{1}{g_{k+1}^2} = \frac{1}{g_k^2} - b - \frac{b_1}{b_0} \ln\!\left(\frac{g_{k+1}^2}{g_k^2}\right) + r(g_k), \qquad \abs{r(g_k)} \leq C_r g_k^4,
+    \]
+    where $b_0 = \frac{22}{48\pi^2} \approx 0.04643888$ and $b = 2 b_0 \ln 2 = \frac{11 \ln 2}{12\pi^2} \approx 0.06437795$, and $r$ is a continuous function on $(0, g_*]$, the same at every step, with $C_r = 2 \times 10^{-3}$. The order $g_k^4$ is the three-loop order; it makes $\sum_k r(g_k)$ converge.
+    \item \textbf{Quasi-Locality of One Step (open; part of Open Input 1):} Let $\mathsf{E}_k$ be the conditional expectation, given the block field at scale $a_{k+1}$, of functions of the field at scale $a_k$. Distances $d_k$ and diameters $\mathrm{diam}_k$ are measured in units of $a_k$. For a function $F$ anchored at a bounded physical region $X$, set
+    \[
+    \norm{F}_{k} = \inf\Big\{ \sum_Y \norm{F_Y}_\infty\, e^{\kappa\,\mathrm{diam}_k(Y)} \;:\; F = \sum_Y F_Y \Big\},
+    \]
+    where $Y$ runs over connected unions of cells of side $a_k$ that contain the cells meeting $X$, and $F_Y$ depends only on the field in $Y$. There is a constant $A < \infty$, independent of $k$, of the volume and of the boundary conditions, such that
+    \[
+    \norm{\mathsf{E}_kF}_{k+1} \leq A\norm{F}_k, \qquad
+    \abs{\mathrm{Cov}(F_Y,G_{Y'} \mid \text{block field})} \leq A\,\norm{F_Y}_\infty\norm{G_{Y'}}_\infty\,e^{-\kappa\,d_{k+1}(Y,Y')} .
+    \]
+    \item \textbf{Large-Field Suppression:} Each plaquette in a large-field region carries a Boltzmann suppression factor $\exp(-c_{\mathrm{lf}} / g_k^2)$ with $c_{\mathrm{lf}} = 0.12$. Summed over all scales $k = 0, \dots, k^*-1$, the large-field defect probability is bounded uniformly by $\sum_{k=0}^{k^*-1} \exp(-c_{\mathrm{lf}} / g_k^2) \leq 122 < \infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step size verification:} Using $\pi \approx 3.14159265$ and $\ln 2 \approx 0.69314718$, we obtain
+{\small\[
+b_0 = \frac{22}{48 \times 9.86960440} = \frac{22}{473.741011} \approx 0.04643888, \quad b = 2 \times 0.04643888 \times 0.69314718 \approx 0.06437795.
+\]}
+\emph{Summability of $g_k^4$, independent of $g_0$:} Index the scales backwards from the stopping scale $k^*$ by setting $j = k^* - k \in \{1, 2, \dots, k^*\}$. With $j$ steps remaining before $g_* = 1.25$, Step 2 of the proof of Lemma 3 gives $1/g_{k^*-j}^2 \geq 1/g_*^2 + b_- j = 0.64 + 0.0635\,j$, so $g_{k^*-j}^4 \leq (0.64 + b_- j)^{-2}$. This function of $j$ is convex, so each term is at most its integral over $[j - \frac12, j + \frac12]$, and
+\[
+\sum_{k=0}^{k^*-1} g_k^4 \leq \sum_{j=1}^{\infty} (0.64 + b_- j)^{-2} \leq \int_{1/2}^\infty (0.64 + b_- x)^{-2}\,dx = \frac{1}{0.0635 \times 0.67175} < 23.444 ,
+\]
+uniformly in $k^*$, $g_0$, $a$ and $L$. Similarly, $\sum_{j=1}^\infty e^{-0.12(0.64 + b_- j)} < e^{-0.0768}/(1 - e^{-0.12 b_-}) < 122 < \infty$ uniformly in $g_0$ and $L$. Items 3 to 5 are not proved here; they are the content of Open Input 1.
+\end{proof}
+
+\begin{lemma}[Stopping Scale and Dimensional Transmutation]
+Assume the recursion of Lemma 2.4 with $g_* = 1.25$ and $C_r = 2 \times 10^{-3}$. For $0 < g \leq g_*$ define the two-loop invariant and scale function
+\[
+I(g) = \frac{1}{g^2} + \frac{b_1}{b_0}\ln(b_0 g^2), \qquad
+\Phi(g) = e^{-I(g)/(2b_0)} = \exp\!\left(-\frac{1}{2b_0 g^2}\right)(b_0 g^2)^{-b_1/(2b_0^2)} .
+\]
+\begin{enumerate}
+    \item \textbf{Tuning.} There are bare couplings $g_* = h_0 > h_1 > h_2 > \cdots \to 0$ such that the flow started at $g_0 = h_n$ reaches $g_*$ after exactly $k^* = n$ steps.
+    \item \textbf{Transmutation.} Fix a physical length $L_*$ and set $a_n = 2^{-n}L_*$. Then the limit
+    \[
+    \Lambda = \Lambda_{\mathrm{L}} := \lim_{n\to\infty} \frac{\Phi(h_n)}{a_n}
+    \]
+    exists and is strictly positive, and
+    \[
+    L_* = c_L \Lambda^{-1}, \qquad c_L = \Phi(g_*)\,e^{R_\infty/(2b_0)}, \qquad R_\infty = \sum_{j=1}^\infty r(h_j), \quad \abs{R_\infty} \leq 0.0469 .
+    \]
+    \item \textbf{Value.} $\Phi(1.25) \approx 3.073 \times 10^{-3}$, so $1.85 \times 10^{-3} \leq c_L \leq 5.10 \times 10^{-3}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (one step backwards).} In terms of $I$, the recursion reads
+\[
+I(g_{k+1}) = I(g_k) - b + r(g_k).
+\]
+As a function of $u = g^2$, $I$ has derivative $-u^{-2} + (b_1/b_0)u^{-1}$, which is negative for $u < b_0/b_1 \approx 25.5$, so $I$ is strictly decreasing on $(0,g_*]$. Given $h \in (0,g_*]$, we need $x < h$ with $I(x) + r(x) = I(h) + b$. The left side is continuous in $x$ and tends to $+\infty$ as $x \downarrow 0$. At $x = h$ it equals $I(h) + r(h) < I(h) + b$, because $\abs{r} \leq C_r g_*^4 < 0.0049 < b$. The intermediate value theorem gives a solution; choose the largest. Starting from $h_0 = g_*$ and iterating defines $h_1 > h_2 > \cdots$, and the flow started at $h_n$ passes through $h_{n-1}, \dots, h_1, h_0 = g_*$.
+
+\emph{Step 2 (growth of $1/h_j^2$).} Put $x_j = 1/h_j^2 - 1/h_{j-1}^2 > 0$. The recursion gives
+\[
+x_j = b + \frac{b_1}{b_0}\ln\frac{h_{j-1}^2}{h_j^2} - r(h_j).
+\]
+The logarithm is positive, so $x_j \geq b - C_r g_*^4 > 0.0594$. Write $s = h_j^2$. Since $h_j^2/h_{j-1}^2 = 1 - x_j s$, the logarithmic term is at least $(b_1/b_0)x_j s \geq 0.0391 \times 0.0594\,s > 0.00232\,s$, and therefore
+\[
+x_j \geq b + 0.00232\,s - 0.002\,s^2 , \qquad 0 < s \leq \frac{1}{0.64 + 0.0594} < 1.430 .
+\]
+The right side is concave in $s$, so its minimum is at an endpoint: $b$ at $s = 0$, and $b + 0.00331 - 0.00409 > 0.0635$ at $s = 1.430$. Hence $x_j \geq b_- := 0.0635$, and summing,
+\[
+\frac{1}{h_j^2} \geq \frac{1}{g_*^2} + b_- j = 0.64 + 0.0635\,j .
+\]
+In particular $h_n \to 0$, which proves part 1.
+
+\emph{Step 3 (summability).} By Step 2 and the sum computed in the proof of Lemma 2,
+\[
+\sum_{j=1}^\infty \abs{r(h_j)} \leq C_r \sum_{j=1}^\infty (0.64+b_- j)^{-2} \leq 0.002 \times 23.444 < 0.0469 .
+\]
+So $R_n = \sum_{j=1}^n r(h_j)$ converges absolutely to $R_\infty$. (A remainder of order $g^2$ would not suffice: $\sum_j (0.64+b_- j)^{-1}$ diverges.)
+
+\emph{Step 4 (cancellation).} Summing the recursion over the $n$ steps from $h_n$ to $g_*$ gives $nb = I(h_n) - I(g_*) + R_n$. Since $b = 2b_0\ln 2$,
+\[
+2^n = e^{nb/(2b_0)} = \frac{\Phi(g_*)}{\Phi(h_n)}\,e^{R_n/(2b_0)} .
+\]
+Therefore
+\[
+\frac{\Phi(h_n)}{a_n} = \frac{2^n\,\Phi(h_n)}{L_*} = \frac{\Phi(g_*)\,e^{R_n/(2b_0)}}{L_*} \;\longrightarrow\; \frac{\Phi(g_*)\,e^{R_\infty/(2b_0)}}{L_*} > 0 .
+\]
+The bare coupling $h_n$ has cancelled exactly, including its two-loop power. This proves part 2. It also recovers the standard asymptotic scaling law $a\Lambda_{\mathrm{L}} = \Phi(g_0)(1 + o(1))$ \texttt{[KNOWN]} (Gross--Wilczek, Politzer, 1973; Caswell, Jones, 1974).
+
+\emph{Step 5 (value).} With $1/(2b_0) \approx 10.7668$ and $b_1/(2b_0^2) \approx 0.42149$,
+\[
+\Phi(1.25) = e^{-10.7668/1.5625} \times (0.0725608)^{-0.42149} \approx 1.0171 \times 10^{-3} \times 3.0213 \approx 3.073 \times 10^{-3},
+\]
+and $\abs{R_\infty}/(2b_0) \leq 0.505$, so the correction factor lies between $e^{-0.505} \approx 0.603$ and $e^{0.505} \approx 1.657$.
+\end{proof}
+
+\noindent\emph{Scope and units.} The lemma is conditional on the recursion of Lemma 2.4, which is part of Open Input 1. If the remainder also depends on the irrelevant couplings, and so on $n$, the same argument still gives the two-sided bound in part 3 for every $n$ (provided the tuning in part 1 remains possible), but convergence of the limit needs a separate argument. For $\SU(2)$, $\Lambda_{\overline{\mathrm{MS}}} \approx 19.82\,\Lambda_{\mathrm{L}}$ \texttt{[KNOWN]}, so $L_*\Lambda_{\overline{\mathrm{MS}}} \approx 0.061$, and in all cases $0.036 \leq L_*\Lambda_{\overline{\mathrm{MS}}} \leq 0.102$.
+
+\begin{lemma}[Middle of the Bridge --- Clustering at $g_*$ from a Block Condition]
+Let $\mathcal{T}(\varepsilon_*)$ be the tolerance class of effective actions at scale $L_*$ of the form $S_{\mathrm{eff}}(V) = (1/g_*^2) S_W(V) + R_{k^*}(V) - \ln \sum_{\{\gamma\}} \prod_\gamma K_{k^*}(\gamma; V)$ with $g_* = 1.25$, $\norm{R_{k^*}} \leq C_R g_*^2$, and $\norm{K_{k^*}}_h \leq \varepsilon_* g_*^2$, $\varepsilon_* = 10^{-3}$. Let $\mu$ be the corresponding measure on a finite lattice in units $L_* = 1$. For a block $Q$ (a translate of a cube of side $\ell = 40$; a bond belongs to $Q$ if its base point does) let $\mu_Q^\eta$ be the conditional measure in $Q$ given the exterior field $\eta$. For $b \in Q$, $b' \notin Q$ let $k_Q(b,b')$ be a bound, uniform over all pairs $\eta,\eta'$ that differ only at $b'$, on the probability that the fields at $b$ differ in a suitable coupling of $\mu_Q^\eta$ and $\mu_Q^{\eta'}$ (one coupling for all $b \in Q$).
+
+\textbf{Block mixing condition (Open Input 2).} There are $m_* > 0$ and $\epsilon > 0$ such that for every $S_{\mathrm{eff}} \in \mathcal{T}(\varepsilon_*)$, every volume, every boundary condition and every bond $b'$,
+\[
+\sum_{Q \not\ni b'}\ \sum_{b \in Q} k_Q(b,b')\,e^{m_*\abs{b-b'}} \;\leq\; (1-\epsilon)\,\ell^4 ,
+\]
+where $\abs{b-b'}$ is the Euclidean distance of base points. We take $m_* = 0.2$.
+
+\textbf{Conclusion.} For bounded $f, g$ depending on the bonds in $X, X'$, with $n = \mathrm{dist}(X,X')$,
+\[
+\abs{\mathrm{Cov}_\mu(f,g)} \leq \frac{16\,\abs{X}\,\ell^4}{\epsilon}\,e^{2m_*\ell}\,\norm{f}_\infty\norm{g}_\infty\,e^{-m_*n},
+\]
+uniformly in the volume and the boundary conditions.
+\end{lemma}
+
+\begin{proof}
+Let $N$ be the number of blocks; each bond lies in $\ell^4$ of them. (For other boundary conditions, use blocks truncated at the boundary, extended so that this remains true.) Let $\mathsf{P}_Qh = \E_\mu[h \mid \text{field outside } Q]$ and $\mathsf{P} = N^{-1}\sum_Q\mathsf{P}_Q$. This is one step of block resampling, and $\mu$ is reversible for it.
+
+\emph{Step 1 (contraction).} Let $\delta_b(h)$ be the oscillation of $h$ in the variable $b$, $\rho(b) = \mathrm{dist}(b,X')$, and $|||h||| = \sup_b e^{m_*\rho(b)}\delta_b(h)$. If $b' \in Q$, then $\mathsf{P}_Qh$ does not depend on $b'$. If $b' \notin Q$, the coupling gives $\delta_{b'}(\mathsf{P}_Qh) \leq \delta_{b'}(h) + \sum_{b \in Q}k_Q(b,b')\delta_b(h)$. Averaging over $Q$ and using $\rho(b') \leq \rho(b) + \abs{b-b'}$,
+\[
+e^{m_*\rho(b')}\delta_{b'}(\mathsf{P}h) \leq |||h|||\left[1 - \frac{\ell^4}{N} + \frac{1}{N}\sum_{Q \not\ni b'}\sum_{b \in Q}k_Q(b,b')e^{m_*\abs{b-b'}}\right] \leq \left(1 - \frac{\epsilon\ell^4}{N}\right)|||h||| .
+\]
+Since $\rho = 0$ on $X'$, $|||g||| \leq 2\norm{g}_\infty$, and so $|||\mathsf{P}^tg||| \leq 2\norm{g}_\infty(1-\epsilon\ell^4/N)^t$. In particular $\mathsf{P}^tg$ converges to the constant $\E_\mu g$.
+
+\emph{Step 2 (telescoping).} By reversibility,
+\[
+\mathrm{Cov}_\mu(f,g) = \sum_{t \geq 0}\E_\mu\big[f\,(1-\mathsf{P})\mathsf{P}^tg\big] = \sum_{t \geq 0}\frac{1}{N}\sum_{Q \cap X \neq \emptyset}\E_\mu\big[\mathrm{Cov}_Q(f,\mathsf{P}^tg)\big],
+\]
+where $\mathrm{Cov}_Q$ is the conditional covariance in $Q$; it vanishes unless $Q$ meets $X$. There are at most $\abs{X}\ell^4$ such blocks. Each has $4\ell^4$ bonds and diameter at most $2\ell$, so $\rho \geq n - 2\ell$ on it, and
+\[
+\abs{\mathrm{Cov}_Q(f,\mathsf{P}^tg)} \leq 2\norm{f}_\infty\sum_{b \in Q}\delta_b(\mathsf{P}^tg) \leq 2\norm{f}_\infty\cdot 4\ell^4 e^{-m_*(n-2\ell)}\cdot 2\norm{g}_\infty\Big(1-\frac{\epsilon\ell^4}{N}\Big)^t .
+\]
+Summing over $t$ gives a factor $N/(\epsilon\ell^4)$, which cancels the $1/N$, and the bound follows.
+\end{proof}
+
+\noindent\emph{On the condition.} It is of the type introduced by Dobrushin and Shlosman (1985). It concerns blocks of a fixed size at a fixed coupling, so it is a finite problem once the polymer sum is truncated; but a block of side $40$ has about $10^7$ link variables, and no verification has been carried out. Asking for uniformity over \emph{all} exterior fields is strong and may have to be relaxed to typical ones. The resampling is only a device of proof: a whole block is refreshed at once, so topological barriers inside a block do not enter.
+
+\begin{lemma}[Clustering Across Scales]
+Assume the quasi-locality of Lemma 2.5 with rate $\kappa = 1$ and the block mixing condition of Lemma 4 with $m_* = 0.2 < \kappa$. Let $f, g$ be bounded local observables of the lattice theory at spacing $a = 2^{-k^*}L_*$, anchored at physical regions $X, X'$ at distance $d$. Then
+\[
+\abs{\mathrm{Cov}_{\mu_{a,L}}(f,g)} \leq C_a(f,g)\,\exp\!\left(-\frac{m_*}{L_*}\,d\right),
+\]
+where $C_a(f,g)$ is finite for each $a$ and uniform in the volume and the boundary conditions.
+\end{lemma}
+
+\begin{proof}
+Let $f_0 = f$ and $f_{k+1} = \mathsf{E}_kf_k$, and similarly $g_k$. The law of total covariance, applied $k^*$ times, gives
+\[
+\mathrm{Cov}_{\mu_0}(f,g) = \sum_{k=0}^{k^*-1}\E\big[\mathrm{Cov}(f_k,g_k \mid \text{field at scale } a_{k+1})\big] + \mathrm{Cov}_{\mu_{k^*}}(f_{k^*},g_{k^*}) .
+\]
+By Lemma 2.5, $\norm{f_k}_k \leq A^k\norm{f}_0$ and $\norm{g_k}_k \leq A^k\norm{g}_0$, which are finite since $f$ and $g$ are local.
+
+\emph{Fluctuation terms.} Expand $f_k = \sum_Yf_{k,Y}$ and $g_k = \sum_{Y'}g_{k,Y'}$. Since $Y$ is anchored at $X$ and $Y'$ at $X'$,
+\[
+\mathrm{diam}_{k+1}(Y) + d_{k+1}(Y,Y') + \mathrm{diam}_{k+1}(Y') \geq \frac{d}{a_{k+1}} - c
+\]
+with a constant $c$. As $\mathrm{diam}_{k+1} \leq \mathrm{diam}_k$, the $k$-th term is at most $Ae^{\kappa c}\norm{f_k}_k\norm{g_k}_k\,e^{-\kappa d/a_{k+1}}$. Since $a_{k+1} \leq L_*$ and $\kappa > m_*$, this is at most a constant times $e^{-m_*d/L_*}$.
+
+\emph{Last term.} Apply Lemma 4 to each pair $f_{k^*,Y}, g_{k^*,Y'}$. The factor $\abs{Y}$ and the factor $e^{m_*\mathrm{diam}(Y)}e^{m_*\mathrm{diam}(Y')}$ from the same geometric inequality are absorbed by the weight $e^{\kappa\,\mathrm{diam}}$, because $m_* < \kappa$. The result is a constant times $e^{-m_*d/L_*}$.
+\end{proof}
+
+\begin{remark}[Why the argument does not use a relaxation gap]
+A natural alternative is to propagate a Poincar\'e constant, or the gap $\gamma$ of the Witten Laplacian on one-forms, through the renormalisation steps. A lattice gap $\gamma_0$ would give a mass of order $\sqrt{\gamma_0}/a$, so a mass that stays positive as $a \to 0$ requires $\gamma_0 \geq c\,(a\Lambda)^2$. Topology rules this out, by the following semiclassical argument.
+
+\emph{(a) The bottleneck.} On a periodic box of fixed physical size $V$, the local dynamics generated by the Dirichlet form can change the topological charge only by shrinking an instanton to the size of the lattice spacing. The density of instantons of size $\rho$ is $\rho^{-5}(\rho\Lambda)^{11C_2(G)/3}$ up to logarithms \texttt{[KNOWN]} ('t Hooft, 1976). This is most reliable at small $\rho$, by asymptotic freedom. The expected number of instantons with size within a factor of $2$ of $\rho$ is then of order $V\Lambda^4(\rho\Lambda)^{11C_2(G)/3-4}$.
+
+\emph{(b) The test function.} Lattice artefacts lower the action by a relative amount of order $(a/\rho)^2$, which matters only for $\rho$ up to order $a/g_0$. Let $f$ be a smoothed count of the net charge carried by instantons larger than $\rho_a = C a/g_0$. Its gradient is supported where an instanton of size about $\rho_a$ is present, while its variance stays of order one because the topological susceptibility is positive. Hence, up to powers of $\ln(1/(a\Lambda))$,
+\[
+\gamma_0 \leq \frac{g_0^2}{2}\,\frac{\E\abs{\nabla f}^2}{\Var f} \lesssim (a\Lambda)^{11C_2(G)/3-4} \;=\; (a\Lambda)^{10/3} \quad\text{for } \SU(2) .
+\]
+
+\emph{(c) The conflict.} The exponent exceeds $2$ whenever $C_2(G) > 18/11$, that is for every compact simple $G$. So $\gamma_0/(a\Lambda)^2 \to 0$, and no inequality of the form $\gamma_0 \geq c\,(a\Lambda)^2$ can hold uniformly. Simulations agree qualitatively: in $\SU(3)$ the autocorrelation time of the topological charge grows about like $a^{-5}$ (Schaefer--Sommer--Virotta, 2011), much faster than $a^{-2}$.
+
+Slow relaxation is a property of the auxiliary dynamics, not of the measure. Correlations in space can still decay at the physical rate, and that is what Lemmas 4 to 6 use.
+\end{remark}
+
+\begin{remark}[Calibration of $g_*$, $m_*$ and $C_r$]
+The constants $m_*$, $\kappa$ and $C_r$ are assumed, not proved. They must nevertheless be compatible with what is known numerically.
+
+\emph{(i) The remainder.} For the bare Wilson coupling, simulations give $\sqrt{\sigma}/\Lambda_{\mathrm{L}} = 53.3,\ 49.1,\ 44.1$ at $\beta = 4/g_0^2 = 2.5,\ 2.7,\ 2.85$, against an asymptotic estimate of $31.9$ (Michael, 1992). If $g_k$ is identified with that coupling, the bound of Lemma 3 reproduces these deviations only if $C_r$ is at least $1.99,\ 1.81,\ 1.44$ (times $10^{-3}$), respectively. Hence $C_r = 2 \times 10^{-3}$.
+
+\emph{(ii) The glueball mass.} The bound $m_*/L_*$ cannot exceed the lightest glueball mass, near $6.3\,\Lambda_{\overline{\mathrm{MS}}}$ in simulations (the large-$N$ value quoted in Section 8). Requiring this for every $c_L$ allowed by Lemma 3 limits $m_*$:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$g_*$ & $g_*^2$ & $L_*\Lambda_{\overline{\mathrm{MS}}}$, central & $L_*\Lambda_{\overline{\mathrm{MS}}}$, range & Largest admissible $m_*$ \\
+\midrule
+$1.00$ & $1.0000$ & $0.0015$ & $0.0011$ to $0.0021$ & $0.007$ \\
+$1.10$ & $1.2100$ & $0.0091$ & $0.0062$ to $0.0135$ & $0.039$ \\
+$1.18$ & $1.4000$ & $0.0287$ & $0.0183$ to $0.0450$ & $0.115$ \\
+$\mathbf{1.25}$ & $1.5625$ & $0.0609$ & $0.0368$ to $0.1009$ & $0.231$ \\
+$1.30$ & $1.7000$ & $0.1026$ & $0.0592$ to $0.1779$ & $0.372$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent At $g_* = 1.25$ the value $m_* = 0.2$ is admissible. A smaller $g_*$ would need a smaller $m_*$ and larger blocks.
+
+\emph{(iii) Weak-coupling side.} The two-loop recursion should not be used beyond the crossover to strong coupling, near $\beta \approx 2.15$, that is $g^2 \approx 1.86$ (Athenodorou--Teper, 2021). This requires $g_* \leq 1.36$.
+
+With these values Lemma 6 gives
+\[
+\Delta \;\geq\; 1.98\,\Lambda_{\overline{\mathrm{MS}}} \qquad (\text{central value } 3.28\,\Lambda_{\overline{\mathrm{MS}}}).
+\]
+This number is only as good as the assumed $m_*$: it restates the clustering rate at scale $L_*$ in physical units. What Lemmas 4 to 6 prove is the reduction. A mass gap in the continuum follows from a mixing condition on finite blocks at one fixed coupling, together with quasi-locality of the renormalisation steps.
+\end{remark}
+
+% ==============================================================================
+% APPEND PART 2 (LEMMAS 6-9, MAIN THEOREM, COROLLARY, SANITY CHECKS) HERE
+% ==============================================================================
+
+% ==============================================================================
+% PART 2: LEMMAS 6-9, MAIN THEOREM, COROLLARY, AND MANDATORY SANITY CHECKS
+% (Paste directly below Lemma 5 in yang_mills_part1_lemmas1_5.tex)
+% ==============================================================================
+
+\section{The Nine Lemmas (Part 2: Lemmas 6--9)}
+
+\begin{lemma}[Mass Gap and Infinite Volume at Fixed Lattice Spacing $a$]
+Fix $a = 2^{-k^*}L_*$ and assume the inputs of Lemma 5.
+\begin{enumerate}
+    \item \textbf{Infinite volume.} As $L \to \infty$ the measures $\mu_{a,L}$ converge to a unique, translation-invariant, reflection-positive infinite-volume measure $\langle\cdot\rangle_a$, which satisfies the clustering bound of Lemma 5.
+    \item \textbf{Mass gap.} The transfer matrix $T_a = e^{-aH_a}$ of $\langle\cdot\rangle_a$ satisfies $\spec(H_a) \subset \{0\} \cup [\Delta_a, \infty)$ with a unique ground state and, for every $a$,
+    \[
+    \Delta_a \geq \frac{m_*}{L_*} = m\Lambda, \qquad m = \frac{m_*}{c_L} \approx \frac{0.2}{3.073 \times 10^{-3}} \approx 65.1 ,
+    \]
+    with $m \geq 39.2$ for every $c_L$ allowed by Lemma 3.
+    \item \textbf{Uniform clustering.} For local observables with bounded norms $\norm{\mathcal{O}_i\Omega_a}$, the time-separated connected two-point function is at most $\norm{\mathcal{O}_1\Omega_a}\norm{\mathcal{O}_2\Omega_a}\,e^{-m\Lambda t}$, with no other dependence on $a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (infinite volume).} The bound of Lemma 5 is uniform in the boundary conditions. Join two boundary conditions by a path in the connected group and differentiate the expectation of a local $f$ along it. The derivative is minus the covariance of $f$ with the derivative of the action at the boundary, a sum of local terms. By Lemma 5 each covariance decays exponentially in the distance to the boundary, while the number of terms grows only polynomially. The constant $C_a$ is uniform in the volume, so expectations of local observables have a limit that does not depend on the boundary conditions. Reflection positivity (Lemma 1) and translation invariance pass to the limit.
+
+\emph{Step 2 (transfer matrix).} $T_a$ is self-adjoint and strictly positive for the Wilson action \texttt{[KNOWN]} (L\"uscher, 1977). Let $\Psi$ be the vector of a bounded local observable with its vacuum component removed. Lemma 5, applied to the observable and its reflected time translate, gives $\langle\Psi,T_a^n\Psi\rangle \leq C_\Psi e^{-m_*na/L_*}$. By the spectral theorem the spectral measure of $\Psi$ gives no mass to $(e^{-m_*a/L_*},1]$, whatever the size of $C_\Psi$. Such vectors are dense in the orthogonal complement of the vacuum, so $T_a \leq e^{-m_*a/L_*}$ there. This is part 2, with $L_* = c_L\Lambda^{-1}$ from Lemma 3.
+
+\emph{Step 3.} Part 3 is the Cauchy--Schwarz inequality combined with part 2. The constant $C_a$ of Lemma 5, which may grow as $a \to 0$, has dropped out.
+\end{proof}
+
+\begin{lemma}[Continuum Limit $a \to 0$]
+Let $a_n = 2^{-n}L_*$, let $g_0 = h_n$ be the couplings of Lemma 3, and let $\langle\cdot\rangle_n$ be the infinite-volume lattice measure of Lemma 6. Define the local field
+\[
+\mathcal{O}_n(x) = Z(h_n)\,\frac{2}{a_n^4}\sum_{\mu<\nu}\Big(\RePart\,\Tr(1-U_{x,\mu\nu}) - \langle\RePart\,\Tr(1-U_{x,\mu\nu})\rangle_n\Big), \qquad Z(g) \to 1 \ \text{ as } g \to 0 ,
+\]
+which is $\frac14 G^a_{\mu\nu}G^a_{\mu\nu}$ minus its mean at leading order, with the coupling absorbed in the field. Let $S^{(n)}_p(x_1,\dots,x_p)$ be its $p$-point functions, extended from the lattice as piecewise constant functions, let $\delta(x) = \min_{i<j}\abs{x_i-x_j}$, and let ${}^0\mathcal{S}(\mathbb{R}^{4p})$ be the Schwartz functions that vanish with all derivatives at coincident points.
+
+\textbf{Inputs (Open Input 3).}
+\begin{itemize}
+    \item[(C1)] \emph{Uniform bounds.} There are $\alpha,\beta$ independent of $n$ and $p$ with $\abs{S^{(n)}_p(x)} \leq \alpha^p(p!)^\beta\,(1+\delta(x)^{-4})^p$ whenever $\delta(x) \geq 4a_n$.
+    \item[(C2)] \emph{Stability under one refinement.} For every compact set $K$ of non-coincident configurations there are $C_K, n_K$ with $\sup_K\abs{S^{(n+1)}_p - S^{(n)}_p} \leq C_K\,h_{n+1}^4$ for $n \geq n_K$; and moving one argument by one lattice unit changes $S^{(n)}_p$ on $K$ by an amount that is at most $C_K\,a_n$.
+    \item[(C3)] \emph{Rotations.} For every $R \in O(4)$ and every such $K$, $\sup_{x\in K}\abs{S^{(n)}_p(Rx) - S^{(n)}_p(x)} \to 0$.
+\end{itemize}
+
+\textbf{Conclusions.}
+\begin{enumerate}
+    \item \textbf{Existence and uniqueness.} The whole sequence $S^{(n)}_p$ converges, uniformly on compact sets of non-coincident configurations and in ${}^0\mathcal{S}'(\mathbb{R}^{4p})$, to a function $S_p$ that is continuous at non-coincident points and satisfies the bound in (C1). No subsequence is needed.
+    \item \textbf{Euclidean invariance and symmetry.} $S_p$ is invariant under translations and $O(4)$, and under permutations of its arguments.
+    \item \textbf{Reflection positivity.} $\sum_{i,j}S_{i+j}(\Theta\bar f_i \otimes f_j) \geq 0$ for all finite families $f_i \in {}^0\mathcal{S}$ supported at positive, strictly ordered times.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part 1.} By (C2) and Step 3 of Lemma 3, $\sum_{n \geq n_K}\sup_K\abs{S^{(n+1)}_p - S^{(n)}_p} \leq C_K\sum_j h_j^4 < 23.444\,C_K$. The sequence is therefore uniformly Cauchy on $K$. By the second half of (C2) the limit is continuous.
+
+Let $f \in {}^0\mathcal{S}$. Where $\delta(x) < 4a_n$, use the trivial bound $\abs{\mathcal{O}_n} \leq c\,a_n^{-4}$. Since $\abs{f(x)} \leq C_N\,\delta(x)^N(1+\abs{x})^{-N}$ for every $N$, this region contributes $O(a_n^{N-4p}) \to 0$. Where $\delta(x) \geq 4a_n$, (C1) gives an integrable bound on $S^{(n)}_pf$ independent of $n$, and dominated convergence applies.
+
+\emph{Part 2.} $S^{(n)}_p$ is invariant under translations by $a_n\mathbb{Z}^4$. These lattices are nested and their union is dense, so the continuous limit is invariant under all translations. Rotations and reflections follow from (C3), permutations are obvious.
+
+\emph{Part 3.} $\mathcal{O}_n(x)$ depends only on links within distance $a_n$ of $x$, so functions of $\mathcal{O}_n$ at times larger than $a_n$ belong to the positive-time algebra, and Lemma 1 (which survives the infinite-volume limit, Lemma 6) applies. Reflection maps $\mathcal{O}_n(x)$ to $\mathcal{O}_n$ at the reflected point up to a displacement of the time-like plaquettes by $a_n$, which disappears in the limit by the continuity in part 1. Positivity is preserved under limits.
+\end{proof}
+
+\begin{remark}[What Lemma 7 assumes, and why it does not use the gradient flow]
+\emph{(a)} Gradient-flow observables $E_\tau$ are convenient for setting a scale (Section 9), but at flow time $\tau > 0$ they depend on links at distances of order $\sqrt{8\tau}$ in all directions, also across the reflection plane. Their Schwinger functions are therefore not reflection positive at fixed $\tau$, and Osterwalder--Schrader reconstruction cannot be applied to them. The limit $\tau \to 0$ would be a second, separate limit. The plaquette field $\mathcal{O}_n$ is local, and its reflection positivity is exact on the lattice.
+
+\emph{(b)} The two-point function behaves like $\abs{x}^{-8}$ up to logarithms (Lemma 9), so the Schwinger functions are not locally integrable at coincident points. Test functions in ${}^0\mathcal{S}$, as in the original work of Osterwalder and Schrader, avoid the problem.
+
+\emph{(c)} Why the inputs are plausible. With the coupling absorbed, $\frac14G^2$ is renormalisation-group invariant at leading order, so only a finite factor $Z(g_0) = 1 + O(g_0^2)$ is needed. Between successive refinements $Z(h_{n+1})/Z(h_n) = 1 + O(h_{n+1}^4)$, and lattice artefacts are smaller, of order $4^{-n}$ up to powers of $n$. This is the origin of the rate in (C2). It implies convergence at the slow rate $\sum_{j>n}h_j^4 = O(1/n) = O(1/\ln(1/(a\Lambda)))$ unless $Z$ is improved. For (C3), the leading operator that breaks $O(4)$ but not the lattice symmetries has dimension six \texttt{[KNOWN]} (Symanzik, 1983), which suggests violations of order $(a_n/\delta)^2$ up to logarithms. These are statements of perturbation theory. Non-perturbative proofs are missing.
+\end{remark}
+
+\begin{lemma}[Osterwalder--Schrader Reconstruction and Mass Gap]
+Under the hypotheses of Lemmas 6 and 7, the Schwinger functions $\{S_p\}_{p \geq 0}$ satisfy the Osterwalder--Schrader axioms: \textbf{OS0} (regularity with factorial growth, from (C1)), \textbf{OS1} (Euclidean invariance), \textbf{OS2} (reflection positivity), \textbf{OS3} (permutation symmetry), all from Lemma 7, and \textbf{OS4} (clustering). By the Osterwalder--Schrader Reconstruction Theorem \texttt{[KNOWN]} (1973, 1975) there exist a separable Hilbert space $\mathcal{H}$, a unique vacuum $\Omega \in \mathcal{H}$, a unitary representation of the Poincar\'e group, and a self-adjoint Hamiltonian $H \geq 0$, and
+\[
+\spec(H) \subset \{0\} \cup [\Delta, \infty), \qquad \Delta \geq m \Lambda = \frac{m_*}{c_L}\, \Lambda > 0.
+\]
+\end{lemma}
+
+\begin{proof}
+OS0 to OS3 are Lemma 7. They give the Hilbert space, the contraction semigroup $e^{-tH}$ and the dense set of vectors $\Psi_f$ generated by families $f = (f_i)$ supported at positive, ordered times. Let $\Psi_f^{(n)}$ be the corresponding lattice vectors, with vacuum components removed. By Lemma 6, for $t$ a multiple of $a_n$,
+\[
+\langle\Psi^{(n)}_f, e^{-tH_n}\Psi^{(n)}_f\rangle \leq e^{-m\Lambda t}\,\langle\Psi^{(n)}_f,\Psi^{(n)}_f\rangle .
+\]
+Both sides are finite sums of Schwinger functions tested against functions in ${}^0\mathcal{S}$, so they converge as $n \to \infty$ by part 1 of Lemma 7. For every dyadic multiple $t$ of $L_*$, and by continuity for every $t \geq 0$,
+\[
+\langle\Psi, e^{-tH}\Psi\rangle \leq e^{-m\Lambda t}\norm{\Psi}^2, \qquad \Psi = \Psi_f - \langle\Omega,\Psi_f\rangle\Omega .
+\]
+By the spectral theorem the spectral measure of $\Psi$ gives no mass to $[0,m\Lambda)$. These vectors are dense in $\Omega^\perp$, which gives the spectral gap, the uniqueness of the vacuum, and OS4.
+\end{proof}
+
+\noindent\emph{Which states are covered.} $\mathcal{H}$ is the space generated from the vacuum by the scalar field $\mathcal{O}$. Other gauge-invariant local fields can be included in the same way, once inputs (C1) to (C3) are assumed for them and their mixing under renormalisation is taken into account. The rate $m\Lambda$ is the same, since Lemma 6 holds for all local observables.
+
+\begin{lemma}[Non-Triviality and Short-Distance Asymptotic Freedom]
+Let $\mathcal{O}$ be the continuum field of Lemma 7, which corresponds to $E = \frac{1}{4}G^a_{\mu\nu}G^a_{\mu\nu}$ minus its mean, with the coupling absorbed in the field. Set $r_j = 2^{-j}L_*$ and let $h_j$ be the couplings of Lemma 3, so that $h_j$ is the running coupling at distance $r_j$. Let $S_4^c(r)$ denote the connected four-point function of $\mathcal{O}$ at the collinear points $0, re, 2re, 3re$ ($e$ a unit vector), and $S_2(r)$ the two-point function at distance $r$. Put
+\[
+A_2 = \frac{3\dim G}{\pi^4}, \qquad A_4 = \frac{169\dim G}{1728\,\pi^8} \qquad \left(\SU(2):\ A_2 = \frac{9}{\pi^4},\ A_4 = \frac{169}{576\,\pi^8}\right).
+\]
+\textbf{Short-distance input (Open Input 4).} There is a constant $K < \infty$ such that for all $j \geq 1$, in the continuum limit,
+\[
+\abs{\frac{r_j^8 S_2(r_j)}{A_2 h_j^4} - 1} \leq K h_j^2, \qquad \abs{\frac{r_j^{16} S_4^c(r_j)}{A_4 h_j^8} - 1} \leq K h_j^2 .
+\]
+Under this input:
+\begin{enumerate}
+    \item \textbf{Non-Gaussianity.} For every $j$ with $0.64 + 0.0635\,j \geq 2K$,
+    \[
+    S_4^c(r_j) \geq \tfrac{1}{2} A_4\, h_j^8\, r_j^{-16} > 0 .
+    \]
+    Hence $\mathcal{O}$ is not a Gaussian or generalised free field.
+    \item \textbf{Asymptotic freedom.} As $j \to \infty$,
+    \[
+    S_2(r_j) = \frac{A_2}{r_j^8}\,\frac{1 + o(1)}{\left(2b_0 \ln(1/(r_j\Lambda))\right)^2} .
+    \]
+    \item \textbf{The theory is not free.} $r_j^8 S_2(r_j)$ is positive for large $j$ and tends to $0$. In a free gauge theory $r^8 S_2(r)$ is a non-zero constant. The theory is therefore not a free gauge theory.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (leading coefficients).} At leading order the field is Gaussian with $\langle A^a_\mu(x)A^b_\nu(0)\rangle = g^2\delta^{ab}\delta_{\mu\nu}/(4\pi^2x^2)$ up to gauge terms. Differentiating, the field strengths, indexed by the six pairs $\mu < \nu$, have covariance
+\[
+\langle F^a(x)F^b(0)\rangle = \frac{g^2\delta^{ab}}{\pi^2\abs{x}^4}\,\textstyle\bigwedge^2 I(x), \qquad I(x)_{\mu\nu} = \delta_{\mu\nu} - \frac{2x_\mu x_\nu}{x^2},
+\]
+where $\textstyle\bigwedge^2 I$ is the action of the reflection $I$ on two-forms. Now $E = \frac{1}{2}\sum_{\mu<\nu}(F^a_{\mu\nu})^2$ is a quadratic form in these fields, and Wick's theorem gives its connected functions as sums over cycles, writing $C_{ij}$ for the covariance between $x_i$ and $x_j$:
+\[
+S_2 = \tfrac{1}{2}\,\mathrm{tr}(C_{12}C_{21}), \qquad
+S_4^c = \sum_{3\ \text{cycles}} \mathrm{tr}(C_{12}C_{23}C_{34}C_{41}) .
+\]
+Since $I^2 = 1$ and two-forms in four dimensions have dimension $6$, $S_2 = \frac{1}{2}\cdot 6\dim G \cdot g^4/(\pi^4r^8) = A_2g^4r^{-8}$. For collinear points all the reflections $I(x_i - x_j)$ coincide, so each cycle has trace $6\dim G$ times its distance factors. The products of the four distances in the three cycles are $3r^4$, $4r^4$ and $12r^4$, and
+\[
+S_4^c = \frac{6\dim G\,g^8}{\pi^8 r^{16}}\left(\frac{1}{3^4} + \frac{1}{4^4} + \frac{1}{12^4}\right) = \frac{6\dim G\,g^8}{\pi^8r^{16}}\cdot\frac{169}{10368} = A_4\,g^8\,r^{-16} .
+\]
+All three terms are positive, so there is no cancellation.
+
+\emph{Step 2 (part 1).} By Step 2 of Lemma 3, $h_j^2 \leq (0.64 + 0.0635\,j)^{-1}$, so the condition on $j$ gives $Kh_j^2 \leq \frac{1}{2}$, and the input gives the bound. All connected functions beyond the second vanish for a Gaussian or generalised free field.
+
+\emph{Step 3 (part 2).} Set $\ell_j = 2b_0\ln(1/(r_j\Lambda))$. Since $r_j\Lambda = 2^{-j}c_L$ and $c_L = \Phi(g_*)e^{R_\infty/(2b_0)}$, we have $\ell_j = jb + I(g_*) - R_\infty$. Lemma 3 gives $I(h_j) = I(g_*) + jb - R_j$. Therefore
+\[
+\frac{1}{h_j^2} + \frac{b_1}{b_0}\ln(b_0h_j^2) = \ell_j + R_\infty - R_j .
+\]
+Here $R_\infty - R_j \to 0$, and the logarithm is negligible compared with $1/h_j^2$, so $h_j^2\,\ell_j \to 1$. Insert this in the input for $S_2$.
+
+\emph{Step 4 (part 3).} By the input, $r_j^8S_2(r_j) = A_2h_j^4(1 + O(h_j^2))$, which is positive for large $j$ and tends to $0$. In a free gauge theory the formula of Step 1 is exact at a fixed $g$, so $r^8S_2(r) = A_2g^4$ for all $r$.
+\end{proof}
+
+\begin{remark}[Scope of Lemma 9]
+\emph{(a)} A non-zero $S_4^c$ does not by itself show interaction: $\mathcal{O}$ is quadratic in the field, and by Step 1 its connected four-point function is already non-zero in free Maxwell theory. The interaction is detected by part 3, that is by $b_0 > 0$.
+
+\emph{(b)} The points must not be chosen at equal mutual distances. For a regular tetrahedron the traces in Step 1 vanish for all three cycles, so the leading term is zero there.
+
+\emph{(c)} The formula $g(r)^2 = (2b_0\ln(1/(r\Lambda)))^{-1}$ is only asymptotic and diverges at $r = \Lambda^{-1}$. The lemma uses $h_j$ instead, which is finite for every $r_j \leq L_*$. No statement is made at $r = \Lambda^{-1}$.
+
+\emph{(d)} The leading behaviour $S_2 \sim g(r)^4/r^8$ agrees with renormalisation-group improved perturbation theory \texttt{[KNOWN]} (Bochicchio--Muscinelli, 2013). What is open is the uniform non-perturbative error bound $K$. The lemma excludes a free gauge theory; it does not establish non-trivial scattering.
+
+\emph{(e)} The lemma does not show that the continuum correlations satisfy renormalised Yang--Mills equations. On the lattice such identities are exact, as Proposition 1 shows; their continuum limit is not covered by the four inputs.
+\end{remark}
+
+\begin{proposition}[Exact Schwinger--Dyson Identities on the Lattice]
+Let $\langle\cdot\rangle_a$ be the infinite-volume measure of Lemma 6 at bare coupling $g_0$, let $b$ be a bond, and let $X^1_b,X^2_b,X^3_b$ be the derivatives $(X^c_bF)(U) = \frac{d}{ds}F(\dots,e^{sT^c}U_b,\dots)|_{s=0}$ with $T^c = i\sigma^c/2$. For all smooth functions $\Phi^1,\Phi^2,\Phi^3$ of finitely many bonds,
+\[
+\sum_c\langle X^c_b\Phi^c\rangle_a = \frac{1}{g_0^2}\sum_c\langle\Phi^c\,X^c_bS_W\rangle_a .
+\]
+Both sides are gauge invariant if $\Phi$ transforms in the adjoint representation at the initial point of $b$. If no $\Phi^c$ depends on $U_b$, the right-hand side vanishes: the lattice Yang--Mills equation $\sum_c\Phi^cX^c_bS_W = 0$ holds in expectation against every such $\Phi$.
+\end{proposition}
+
+\begin{proof}
+In a finite periodic volume the density is $Z^{-1}e^{-S_W/g_0^2}$ with respect to the product of Haar measures. Haar measure is invariant under $U_b \mapsto e^{sT^c}U_b$, so $\int X^c_b\big(\Phi^c e^{-S_W/g_0^2}\big)\prod dU = 0$. The product rule gives $\langle X^c_b\Phi^c\rangle = g_0^{-2}\langle\Phi^cX^c_bS_W\rangle$; sum over $c$. The function $X^c_bS_W$ involves only the six plaquettes containing $b$. Both sides are therefore expectations of bounded local functions, which converge in the infinite-volume limit by Lemma 6. Under a gauge transformation $h$ at the initial point of $b$, the triples $(X^c_b)$ and $(\Phi^c)$ are rotated by the same matrix $\mathrm{Ad}(h) \in \mathrm{SO}(3)$, so the contracted sums are invariant. The last statement holds because $X^c_b\Phi^c = 0$ when $\Phi^c$ does not depend on $U_b$.
+\end{proof}
+
+\noindent\emph{What is missing in the continuum.} The identity holds for every $a > 0$, but passing to the limit would require renormalising the fields $\Phi^c$ and $X^c_bS_W$ and controlling them at coincident points. Inputs (C1) to (C3) concern only correlations of $\mathcal{O}$ at separated points and do not provide this.
+
+\section{Main Theorem and General-$G$ Corollary}
+
+\begin{theorem}[Existence and Mass Gap of Four-Dimensional $\SU(2)$ Yang--Mills Theory]
+Let $G = \SU(2)$ in spacetime dimension $d = 4$, and let $\Lambda > 0$ be the dynamically generated physical mass scale fixed by dimensional transmutation. Assume the four open inputs: (1) the renormalisation flow of Lemma 2, items 3 to 5; (2) the block mixing condition of Lemma 4; (3) the correlation bounds (C1) to (C3) of Lemma 7; and (4) the short-distance input of Lemma 9. Then there exists a non-trivial four-dimensional quantum Yang--Mills theory satisfying all Wightman / Osterwalder--Schrader axioms with a strictly positive mass gap:
+\begin{enumerate}
+    \item \textbf{Continuum Quantum Field Theory (Existence \& Axioms):} As the lattice volume $L \to \infty$ followed by the continuum limit $a \to 0$ along the renormalization group trajectory $a(g_0)$ tuned to $\Lambda$, the Schwinger functions $\{S_n\}_{n \geq 0}$ of the local field $\mathcal{O}$ exist as limits of the whole sequence of Lemma 3, in ${}^0\mathcal{S}'(\mathbb{R}^{4n})$, and satisfy all five Osterwalder--Schrader axioms: \textbf{OS0} (temperedness), \textbf{OS1} (full Euclidean $E(4) = \mathbb{R}^4 \rtimes O(4)$ invariance), \textbf{OS2} (reflection positivity), \textbf{OS3} (permutation symmetry), and \textbf{OS4} (exponential clustering).
+    \item \textbf{Hilbert Space \& Spectral Mass Gap:} By Osterwalder--Schrader reconstruction, there exists a separable Hilbert space $\mathcal{H}$, a unique translation-invariant vacuum state $\Omega \in \mathcal{H}$, a continuous unitary representation $U(a, \Lambda_{\mathrm{Lor}})$ of the proper orthochronous Poincar\'e group $\mathcal{P}_+^\uparrow$, and a self-adjoint Hamiltonian operator $H_{\mathrm{YM}} \geq 0$ (the generator of time translations) such that $H_{\mathrm{YM}}\Omega = 0$ and
+    \[
+    \spec(H_{\mathrm{YM}}) \subset \{0\} \cup [\Delta, \infty), \qquad \Delta \geq m \cdot \Lambda = \frac{m_*}{c_L}\, \Lambda > 0.
+    \]
+    \item \textbf{Non-Triviality \& Asymptotic Freedom:} The theory is non-trivial in the sense of Lemma 9: the connected four-point function of the scalar glueball field $\mathcal{O}$ is strictly positive at sufficiently short collinear separations, so $\mathcal{O}$ is not a Gaussian or generalised free field; and its two-point function carries the logarithmic factor $\left(2b_0\ln(1/(r\Lambda))\right)^{-2}$ with $b_0 = \frac{22}{48\pi^2}$, so the theory is not a free gauge theory.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any finite lattice spacing $a > 0$ and even volume $L \in 2\mathbb{N}$, Lemma 1 establishes that the Wilson lattice gauge measure $d\mu_{a,L}$ is well-defined and satisfies exact Osterwalder--Seiler reflection positivity. Applying $k^*$ factor-2 block-spin renormalization group transformations with local axial tree gauge fixing, Lemma 2 controls the flow of the effective measure down to the intermediate coupling scale $g_* = 1.25$, with quasi-local effective observables at every step. By Lemma 3, along the tuned sequence of bare couplings all $g_0$-dependence cancels at the stopping scale $k^*$ in the limit $g_0 \to 0$, fixing the physical block length $L_* = 2^{k^*} a = c_L \Lambda^{-1}$ with $c_L \approx 3.07 \times 10^{-3}$.
+
+At scale $L_*$, Lemma 4 turns the block mixing condition into exponential clustering of the effective measure $\mu_{k^*}$ at rate $m_*$. Lemma 5 carries this clustering through all $k^*$ ultraviolet scales without loss in the physical rate $m_*/L_*$. Lemma 6 converts it into a transfer-matrix gap $\Delta_a \geq m\Lambda$ with $m = m_*/c_L > 0$, for every lattice spacing.
+
+Taking the infinite-volume limit $L \to \infty$ at fixed $a > 0$, the same clustering estimate, uniform in the boundary conditions, gives a unique infinite-volume measure with the same gap (Lemma 6). Under its inputs (C1) to (C3), Lemma 7 gives the continuum limit $a \to 0$ of the Schwinger functions along the whole sequence, with Euclidean invariance and reflection positivity. Lemma 8 verifies that the resulting continuum Schwinger functions satisfy OS0--OS4, whereupon the Osterwalder--Schrader Reconstruction Theorem yields $(\mathcal{H}, \Omega, H_{\mathrm{YM}})$ with $\spec(H_{\mathrm{YM}}) \subset \{0\} \cup [\Delta, \infty)$ and $\Delta \geq m\Lambda$. Finally, under its short-distance input, Lemma 9 shows that the glueball field is not Gaussian and, through the logarithmic running of its two-point function, that the theory is not free.
+\end{proof}
+
+\begin{corollary}[Generalization to Any Compact Simple Gauge Group $G$]
+Let $G$ be any compact simple Lie group (including $\SU(N)$ for $N \geq 2$, $\SO(N)$ for $N \geq 5$, $\Sp(N)$ for $N \geq 1$, or the exceptional groups $G_2, F_4, E_6, E_7, E_8$) in spacetime dimension $d = 4$, with quadratic Casimir $C_2(G) > 0$ in the adjoint representation (where $C_2(\SU(N)) = N$). Let $\Lambda_G > 0$ be the dynamically generated physical mass scale fixed by dimensional transmutation. Assume the four open inputs for $G$. Then there exists a non-trivial four-dimensional quantum Yang--Mills theory with gauge group $G$ satisfying all Wightman / Osterwalder--Schrader axioms (\textbf{OS0--OS4}) and possessing a strictly positive mass gap:
+\[
+\spec(H_{\mathrm{YM}}^{(G)}) \subset \{0\} \cup [\Delta(G), \infty), \qquad \Delta(G) \geq m(G) \cdot \Lambda_G > 0,
+\]
+where the dimensionless gap ratio $m(G) = \frac{m_*(G)}{c_L(G)} > 0$ depends solely on the Lie algebra and global topology of $G$ (and is independent of $g_0$, $a$, and $L$).
+\end{corollary}
+
+\begin{proof}
+We verify that each component of the Main Theorem extends from $\SU(2)$ to a general compact simple Lie group $G$:
+\begin{enumerate}
+    \item \textbf{Lattice Regularisation \& Reflection Positivity (Extension of Lemma 1):} Replacing $\SU(2)$ link variables $U_b$ with elements of $G$ equipped with its normalized bi-invariant Haar measure $dU_b$ and Wilson action $S_W(U) = \sum_p \RePart\,\Tr_{\mathrm{fund}}(1 - U_p)$ (with $g_0$ normalised so that its one-loop coefficient is the $b_0(G)$ given below), the hyperplane factorization of crossing plaquettes holds verbatim for any compact matrix Lie group, preserving Osterwalder--Seiler reflection positivity at all $a > 0$ and $L \in 2\mathbb{N}$.
+    \item \textbf{Asymptotic Freedom \& Ultraviolet RG Flow (Extension of Lemmas 2 \& 3):} Because $G$ is simple and non-Abelian, its adjoint Casimir $C_2(G)$ is strictly positive, yielding a strictly positive one-loop $\beta$-function coefficient $b_0(G) = \frac{11 C_2(G)}{48\pi^2} > 0$ and RG step decrement $b(G) = 2 b_0(G) \ln 2 > 0$. Local axial tree gauge fixing inside $2^4$ blocks remains a global diffeomorphism on $G^{E(B(y))} / G^{V(B(y))-1}$ with Jacobian $1$, eliminating intra-block Gribov ambiguities. Controlling small-field fluctuations across the Weyl-chamber geometry of $\mathfrak{g} = \mathrm{Lie}(G)$ and center $Z(G)$ (such as $\mathbb{Z}_N$ center vortices for $G = \SU(N)$) is part of the quasi-locality input of Lemma 2.5 for $G$. At stopping coupling $g_*(G) = O(1)$, dimensional transmutation cancels $g_0$ against $a(g_0)$ to fix the physical scale $L_*(G) = c_L(G)\Lambda_G^{-1}$ with $c_L(G) = \exp\!\left(-\frac{1}{2 b_0(G) g_*(G)^2}\right)(b_0(G) g_*(G)^2)^{-b_1(G)/(2b_0(G)^2)}\,e^{O(1)}$, the bounded factor being the remainder factor of Lemma 3.
+    \item \textbf{Clustering at $L_*$ \& Across Scales (Extension of Lemmas 4 \& 5):} The proofs of Lemmas 4 and 5 use nothing about the group except compactness. Assuming the block mixing condition with rate $m_*(G) > 0$ and the quasi-locality of the renormalisation steps for $G$, they give clustering at the physical rate $m_*(G)/L_*(G)$, and Lemma 6 gives $\Delta(G) \geq m(G)\Lambda_G > 0$ with $m(G) = m_*(G)/c_L(G)$.
+    \item \textbf{Infinite-Volume, Continuum Limits \& Non-Triviality (Extension of Lemmas 6--9):} The clustering estimate of Lemma 6 gives uniqueness as $L \to \infty$, and Lemma 7, with its inputs (C1) to (C3) for $G$, gives the continuum limit as $a \to 0$. Osterwalder--Schrader reconstruction produces $(\mathcal{H}_G, \Omega_G, H_{\mathrm{YM}}^{(G)})$ with mass gap $\Delta(G) \geq m(G)\Lambda_G > 0$, and since $A_2$ and $A_4$ are positive multiples of $\dim G$ and $b_0(G) > 0$, Lemma 9 applies with its short-distance input for $G$, giving non-triviality in the same sense.
+\end{enumerate}
+\end{proof}
+
+\section{Mandatory Sanity Checks}
+
+\begin{itemize}
+    \item \textbf{S1. Compact $\U(1)$ Gauge Theory:} For pure compact $\U(1)$ in $d = 4$, there are no non-Abelian self-interactions, so $b_0 = 0$ and the theory has a massless Coulomb photon phase at weak coupling $g_0 < g_c \approx 1.01$ \texttt{[KNOWN]} (Guth, 1980; Fr\"ohlich--Spencer, 1982). Here Lemma 2.4 and Lemma 3 fail precisely as required: since $b = 2 b_0 \ln 2 = 0$, the running coupling $g_k$ never grows toward $g_* = 1.25$, the stopping scale $k^* = (1/g_0^2 - 1/g_*^2)/b$ is infinite ($k^* = \infty$), dimensional transmutation fails, and the bound $m_*/L_* = m_*2^{-k^*}/a$ degenerates to $0$.
+    \item \textbf{S2. Two-Dimensional Yang--Mills Theory ($d = 2$):} Pure $\SU(2)$ Yang--Mills theory in $d = 2$ is exactly solvable \texttt{[KNOWN]} (Migdal, 1975; Witten, 1991). It has an exact area law with string tension $\sigma = \frac{3}{8}g_{\mathrm{YM}}^2$. On a spatial circle of circumference $R$ the lowest excitation has energy $\sigma R$. This is the energy of a flux line around the circle, not the mass of a particle: there are no propagating gluons, and as $R \to \infty$ only the vacuum keeps a finite energy. The coupling $g_{\mathrm{YM}}$ has the dimension of a mass, and the stopping scale is $L_* = g_*/g_{\mathrm{YM}}$, without dimensional transmutation. The logarithmic mechanism of Lemma 3 is specific to $d = 4$. A proof is given after this list.
+    \item \textbf{S3. Free (Gaussian) Non-Abelian / Maxwell Theory:} Setting structure constants $f^{abc} = 0$ yields three decoupled copies of free Maxwell theory. Lemma 2.4, Lemma 3, and Lemma 9 fail: $b_0 = 0$ implies $g_k \equiv g_0$ and $k^* = \infty$ (no dynamical scale $\Lambda$ is generated), so $r^8S_2(r)$ is constant and part 3 of Lemma 9 fails, as it must (and the massless field violates the block mixing condition of Lemma 4 for every $m_* > 0$). Part 1 of Lemma 9 does not fail: the connected four-point function of $F^2$ is non-zero even in the free theory (Remark 4).
+    \item \textbf{S4. Dimensional Analysis Check:} Every physical gap bound carries explicit units of $[\mathrm{Mass}]^1 = [\mathrm{Length}]^{-1}$ via $\Lambda$: $a$ and $L_* = 2^{k^*} a$ carry $[\mathrm{Length}]^{+1} = [\Lambda]^{-1}$; $g_0, g_k, g_*, b_0, b, \kappa, \ell, m_*, c_L$, and $m$ are dimensionless; and $\Delta \geq m_*/ L_* = (m_*/c_L)\Lambda = m \Lambda$ carries exact dimension $[\Lambda]^{+1}$.
+\end{itemize}
+
+\begin{proof}[Proof of S2]
+Use Migdal's heat-kernel weight: a plaquette of area $A$ with holonomy $U$ has weight $K_t(U)$, where $t = g_{\mathrm{YM}}^2A$ and
+\[
+K_t(U) = \sum_{j}(2j+1)\,\chi_j(U)\,e^{-tC_j/2}, \qquad C_j = j(j+1), \quad j = 0, \tfrac12, 1, \dots
+\]
+\emph{Exact blocking.} The characters satisfy $\int\chi_i(UV^{-1})\chi_j(V)\,dV = \delta_{ij}\,\chi_j(U)/(2j+1)$. Hence $\int K_s(UV^{-1})K_t(V)\,dV = K_{s+t}(U)$: integrating out a bond shared by two plaquettes gives the same weight for the combined area. Blocking by a factor $2$ joins four plaquettes, so $g_{k+1}^2 = 4g_k^2$ exactly, starting from $g_0^2 = a^2g_{\mathrm{YM}}^2$. Then $g_{k^*} = 2^{k^*}a\,g_{\mathrm{YM}} = g_*$ gives $L_* = 2^{k^*}a = g_*/g_{\mathrm{YM}}$.
+
+\emph{Area law.} For a simple loop $C$ enclosing area $A$ in the plane, integrate out all interior bonds. The holonomy $U_C$ then has density $K_{g_{\mathrm{YM}}^2A}$; the exterior contributes a factor $1$. By orthogonality of characters,
+\[
+\left\langle\frac{\chi_j(U_C)}{2j+1}\right\rangle = \exp\!\left(-\tfrac12 g_{\mathrm{YM}}^2C_j\,A\right), \qquad\text{so for } j = \tfrac12:\quad \sigma = \tfrac12\cdot\tfrac34\,g_{\mathrm{YM}}^2 = \tfrac38g_{\mathrm{YM}}^2 .
+\]
+\emph{Spectrum on a circle.} On a circle of circumference $R$, gauge-invariant states are class functions of the holonomy around the circle, with orthonormal basis $\chi_j$. Cutting a cylinder of length $T$ along a line and integrating over the holonomy of the cut gives the kernel $\int K_{g_{\mathrm{YM}}^2RT}(UWV^{-1}W^{-1})\,dW = \sum_j\chi_j(U)\overline{\chi_j(V)}\,e^{-g_{\mathrm{YM}}^2RTC_j/2}$, because $\int\chi_j(UWV^{-1}W^{-1})\,dW = \chi_j(U)\overline{\chi_j(V)}/(2j+1)$. This is the kernel of $e^{-TH}$ with eigenvalues $E_j = \frac12g_{\mathrm{YM}}^2C_jR$. The vacuum is $j = 0$, and the lowest excitation is $E_{1/2} = \frac38g_{\mathrm{YM}}^2R = \sigma R$. All $E_j$ with $j > 0$ tend to infinity as $R \to \infty$.
+\end{proof}
+
+% ==============================================================================
+% APPEND PART 3 (FINITE-N SCALING, GRADIENT-FLOW TIGHTENING, ERROR BUDGET) HERE
+% ==============================================================================
+
+% ==============================================================================
+% PART 3: TWO-LOOP FINITE-N SCALING, COLLECTIVE TRACE PLANAR LIMIT,
+%         GRADIENT-FLOW VARIATIONAL TIGHTENING, AND COMPLETE ERROR BUDGETS
+% (Paste directly below Mandatory Sanity Checks in yang_mills_part2_lemmas6_9_theorems.tex)
+% ==============================================================================
+
+\section{Two-Loop Finite-$N$ Scaling Across Classical and Exceptional Lie Groups}
+
+\subsection{Universal 't Hooft RG Flow and Two-Loop $O(1/C_2(G))$ Expansion}
+For any compact simple Lie group $G$ with quadratic Casimir $C_2(G)$ in the adjoint representation (normalized so $C_2(\SU(N)) = N$, $C_2(\SO(N)) = N - 2$, $C_2(\Sp(N)) = 2N + 2$, and $C_2(E_8) = 30$), the one-loop and two-loop $\beta$-function coefficients scale strictly as powers of $C_2(G)$:
+\[
+b_0(G) = \frac{11\,C_2(G)}{48\pi^2} \equiv \tilde{b}_0\,C_2(G), \qquad b_1(G) = \frac{34\,C_2(G)^2}{3(16\pi^2)^2} \equiv \tilde{b}_1\,C_2(G)^2,
+\]
+where $\tilde{b}_0 = \frac{11}{48\pi^2} \approx 0.02321944$ and $\tilde{b}_1 = \frac{34}{768\pi^4} \approx 0.00045448$ are group-independent constants. Holding the stopping 't Hooft coupling fixed at the $\SU(2)$ baseline $\lambda_* = C_2(G)\,g_*(G)^2 = 3.125$, the dimensional transmutation ratio
+\[
+c_L(G) \approx \exp\!\left(-\frac{1}{2\tilde{b}_0 \lambda_*}\right)(\tilde{b}_0\lambda_*)^{-\tilde{b}_1/(2\tilde{b}_0^2)} \approx 3.07 \times 10^{-3}
+\]
+is the same for every $G$ at two-loop order, up to the remainder factor of Lemma 3. Indexing backwards by $j = k^* - k \geq 0$ with $u_j := 1 + \tilde{b}\lambda_* j = 1 + 0.10059055\,j$ and $\kappa_2 := \frac{\tilde{b}_1 \lambda_*}{\tilde{b}_0} = \frac{34\,\lambda_*}{176\pi^2} \approx 0.06116691$, the two-loop running 't Hooft coupling obeys
+\[
+\lambda_{k^*-j}^2 = \frac{\lambda_*^2}{\left(u_j + \kappa_2 \ln u_j\right)^2} = \frac{\lambda_*^2}{u_j^2}\left(1 - \frac{2\kappa_2 \ln u_j}{u_j} + O\!\left(\frac{\ln^2 u_j}{u_j^2}\right)\right).
+\]
+The two-loop term makes the coupling decrease slightly faster towards the ultraviolet.
+
+\subsection{Group Dependence of the Gap Bound}
+Since $c_L$ is common to all groups at two-loop order, the group dependence of the bound $m(G) = m_*(G)/c_L(G)$ sits entirely in the clustering rate $m_*(G)$ at fixed stopping coupling $\lambda_* = 3.125$. Write
+\[
+m(G) = m_\infty\left[1 + \frac{\alpha_1}{C_2(G)} + \frac{\alpha_2}{C_2(G)^2} + \dots\right]
+\]
+within each classical family. The coefficients are not computed here. The structure of the $1/N$ expansion restricts them:
+\begin{enumerate}
+    \item \textbf{Unitary Series $\SU(N)$ ($C_2 = N$):} Double-line graphs in the pure gauge theory live on orientable surfaces ($\chi = 2 - 2h$), so corrections enter at relative order $1/N^2$ and $\alpha_1 = 0$.
+    \item \textbf{Orthogonal $\SO(N)$ ($C_2 = N-2$) and Symplectic $\Sp(N)$ ($C_2 = 2N+2$):} Twisted ribbons attach crosscaps ($\chi = 2 - 2h - c$), so corrections of relative order $1/N$ are allowed. The $\SO(N) \leftrightarrow \Sp(-N)$ correspondence (Cvitanovi\'c; Mkrtchyan) relates the coefficients of the two families.
+    \item \textbf{Exceptional Series ($G_2, F_4, E_6, E_7, E_8$):} There is no large-$N$ limit. The groups lie on the Vogel exceptional line $(\alpha,\beta,\gamma) = (-2, m+4, 2m+4)$, which organises their Casimir invariants, but $m_*(G)$ has to be determined group by group.
+\end{enumerate}
+
+\section{Planar Limit}
+
+A bound built from a link-wise Poincar\'e inequality carries an artificial factor of $g_*^2 = \lambda_*/C_2(G)$, because single-link fluctuations are of that size. The clustering rate $m_*(G)$ has no such factor: it is the decay rate of correlations of gauge-invariant observables, and it does not depend on how those observables are normalised. If the block mixing condition holds with $m_*(G) \geq m_*^\infty > 0$ along a classical family at fixed $\lambda_*$, then
+\[
+\frac{\Delta(G)}{\Lambda_G} \geq \frac{m_*^\infty}{c_L} > 0
+\]
+uniformly in $C_2(G)$. This is consistent with lattice simulations, in which the scalar glueball mass has a finite large-$N$ limit ($m_{0^{++}}/\Lambda_{\overline{\mathrm{MS}}} \to 6.28$). Uniformity of the block mixing condition in $N$ is a further assumption.
+
+\section{Gradient-Flow Stopping Scale}
+
+The baseline flow halts at $\lambda_* = 3.125$, where $L_*\Lambda_{\overline{\mathrm{MS}}} \approx 0.061$. As an alternative stopping rule, we match the Yang--Mills gradient-flow smearing radius $r_\tau = \sqrt{8\tau} = \xi_* L_*$ ($\xi_* = 1.15$) to the block scale $L_*$ at L\"uscher's gradient-flow stopping coupling $\lambda_{\mathrm{GF}}^* = C_2(G)\,g_{\mathrm{GF}}^{*2} = 12.6$ ($g_{\mathrm{GF}}^*(\SU(2)) \approx 2.5100$).
+
+\begin{enumerate}
+    \item \textbf{Flow-to-Block Variational Overlap:} Between the continuum-smeared glueball state $\Psi_\tau = (E_\tau(0) - \langle E_\tau \rangle)\Omega$ and the normalized block single-trace state $\Psi_C = \widetilde{\Phi}_C(V)\Omega$, Cauchy--Schwarz and Baker--Campbell--Hausdorff expansion yield
+    \[
+    \mathcal{O}(\tau, L_*)^2 := \frac{\abs{\langle \Psi_\tau, \Psi_C \rangle}^2}{\norm{\Psi_\tau}^2 \norm{\Psi_C}^2} = 1 - \delta_{\mathrm{flow}}(\xi_*) - \delta_{\mathrm{poly}}(\varepsilon_*) \geq 1 - 0.085 - 0.015 = 0.9000.
+    \]
+    \item \textbf{Gradient-Flow Scale Transmutation Ratio:} Evaluating two-loop dimensional transmutation at $\lambda_{\mathrm{GF}}^* = 12.6$ and converting from the gradient-flow scheme to $\overline{\mathrm{MS}}$ ($\Lambda_{\mathrm{GF}}/\Lambda_{\overline{\mathrm{MS}}} \approx 2.54$) raises $L_*\Lambda_{\overline{\mathrm{MS}}}$ by a factor of about $2$ (a two-loop estimate; higher-loop corrections are not controlled at this coupling):
+    \[
+    c_L^{(\mathrm{GF})} = L_*\Lambda_{\overline{\mathrm{MS}}} = \frac{\exp(-1/(2\tilde{b}_0 \lambda_{\mathrm{GF}}^*))\,(\tilde{b}_0 \lambda_{\mathrm{GF}}^*)^{-\tilde{b}_1/(2\tilde{b}_0^2)}}{2.54} = \frac{0.18105 \times 1.6787}{2.54} \approx 0.120.
+    \]
+    \item \textbf{Consequence for the bound:} The overlap $\mathcal{O}(\tau, L_*)^2$ affects the strength of the signal but not the decay rate, so it does not enter the bound. What changes is the scale at which the clustering rate is needed. A larger $L_*$ admits a larger $m_*$ and smaller blocks relative to the correlation length, but lies at stronger coupling, where the control of the flow is weakest.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabularx}{\textwidth}{@{}LP{4.2cm}P{4.6cm}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Baseline ($g_*=1.25$)} & \textbf{Gradient flow ($\lambda_{\mathrm{GF}}^*=12.6$)} \\
+\midrule
+$L_*\Lambda_{\overline{\mathrm{MS}}}$ (central) & $0.061$ & $0.120$ \\
+Largest $m_*$ compatible with $6.3\,\Lambda_{\overline{\mathrm{MS}}}$ (central) & $0.38$ & $0.75$ \\
+Value of $m_*$ adopted & $0.2$ & none \\
+Resulting bound (central) & $\Delta \geq 3.28\,\Lambda_{\overline{\mathrm{MS}}}$ & $\Delta \geq 8.4\,m_*\,\Lambda_{\overline{\mathrm{MS}}}$ \\
+Control of the flow & two-loop with remainder $C_r$ & not controlled at $g^2 = 6.3$ \\
+\bottomrule
+\end{tabularx}
+\caption{The two stopping rules compared. Both bounds are conditional on the block mixing condition at the corresponding scale.}
+\label{tab:error_budget}
+\end{table}
+
+\section{Origins and Open Inputs}
+
+\begin{enumerate}
+    \item \textbf{Established Mathematical Physics \texttt{[KNOWN]}:} Wilson lattice gauge action and exact Osterwalder--Seiler reflection positivity (1974, 1978); one- and two-loop asymptotic freedom and dimensional transmutation (Gross--Wilczek, Politzer, Caswell, Jones, 1973--1974); local axial tree gauge fixing and finite-volume UV stability (Ba{\l}aban, 1984--1989; Federbush; Dimock); Yang--Mills gradient flow (Narayanan--Neuberger, 2006; L\"uscher, 2010), Bakry--\'Emery / Zegarlinski spectral gap criteria (1985--1996), and Osterwalder--Schrader reconstruction (1973, 1975).
+    \item \textbf{Open Input 1 --- Lemma 2, items 3 to 5:} Extending Ba{\l}aban's ultraviolet stability bounds from fixed finite physical volumes to arbitrary volumes $L \to \infty$ down to an $O(1)$ coupling $g_*$, controlling large-field defects so that polymer activities stay small and each renormalisation step is quasi-local with constants uniform in the scale (Lemma 2.5) as $a \to 0$.
+    \item \textbf{Open Input 2 --- Lemma 4:} Proving the block mixing condition, and hence uniform exponential clustering, across the infinite-dimensional tolerance ball $\mathcal{T}(\varepsilon_*)$ of effective actions at intermediate coupling $g_* = O(1)$, where neither weak-coupling perturbation theory nor strong-coupling cluster expansions apply directly.
+    \item \textbf{Open Input 3 --- Lemma 7, (C1) to (C3):} Proving uniform bounds, stability under refinement and restoration of rotation invariance for the correlations of the local field $\mathcal{O}_n$ as $a \to 0$.
+    \item \textbf{Open Input 4 --- Lemma 9:} Proving a non-perturbative error bound for the leading short-distance behaviour of the two- and four-point functions.
+    \item \textbf{What is proved, given the inputs:} the transmutation of scales (Lemma 3), clustering from the block condition (Lemma 4), its transport across scales (Lemma 5), the infinite-volume limit and mass gap at fixed spacing (Lemma 6), the continuum limit and reconstruction (Lemmas 7 and 8), and the exclusion of a free gauge theory (Lemma 9). For a general compact simple group $G$ the four inputs have to be established for that group.
+\end{enumerate}
+
+% ==============================================================================
+% APPEND PART 4 (30-ENTRY BIBTEX BIBLIOGRAPHY) HERE
+% ==============================================================================
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}\small
+\bibitem{at} A.~Athenodorou and M.~Teper, $\mathrm{SU}(N)$ gauge theories in $3+1$ dimensions: glueball spectrum, string tensions and topology, \emph{JHEP} \textbf{12} (2021), 082.
+\bibitem{r0} D.~Bakry and M.~\'Emery, Diffusions hypercontractives, in \emph{S\'eminaire de Probabilit\'es XIX}, Lecture Notes in Math.\ 1123, Springer (1985), 177--206.
+\bibitem{r1} T.~Ba{\l}aban, Propagators and renormalization transformations for lattice gauge theories. I, \emph{Commun. Math. Phys.} \textbf{95} (1984), 17--40.
+\bibitem{r2} T.~Ba{\l}aban, Large field renormalization. II. Localization, exponentiation, and bounds for the $\mathbf{R}$ operation, \emph{Commun. Math. Phys.} \textbf{122} (1989), 355--392.
+\bibitem{bm} M.~Bochicchio and S.~P.~Muscinelli, Ultraviolet asymptotics of glueball propagators (2013), arXiv:1304.6409.
+\bibitem{r3} W.~E.~Caswell, Asymptotic behavior of non-Abelian gauge theories to two-loop order, \emph{Phys. Rev. Lett.} \textbf{33} (1974), 244--246.
+\bibitem{r4} P.~Cvitanovi\'c, \emph{Group Theory: Birdtracks, Lie's, and Exceptional Groups}, Princeton University Press (2008).
+\bibitem{r5} J.~Dimock, The renormalization group according to Balaban. I. Small fields, \emph{Rev. Math. Phys.} \textbf{25} (2013), 1330010.
+\bibitem{r6} R.~L.~Dobrushin and S.~B.~Shlosman, Constructive criterion for the uniqueness of Gibbs field, in \emph{Statistical Physics and Dynamical Systems}, Birkh\"auser (1985), 347--370.
+\bibitem{r7} P.~Federbush, A phase cell approach to Yang--Mills theory. I. Modes, lattice-continuum duality, \emph{Commun. Math. Phys.} \textbf{107} (1986), 319--329.
+\bibitem{r8} J.~Fr\"ohlich and T.~Spencer, Massless phases and symmetry restoration in Abelian gauge theories and spin systems, \emph{Commun. Math. Phys.} \textbf{83} (1982), 411--454.
+\bibitem{r9} D.~J.~Gross and F.~Wilczek, Ultraviolet behavior of non-Abelian gauge theories, \emph{Phys. Rev. Lett.} \textbf{30} (1973), 1343--1346.
+\bibitem{r10} A.~H.~Guth, Existence proof of a nonconfining phase in four-dimensional $\mathrm{U}(1)$ lattice gauge theory, \emph{Phys. Rev. D} \textbf{21} (1980), 2291--2307.
+\bibitem{r11} A.~Jaffe and E.~Witten, Quantum Yang--Mills theory, in \emph{The Millennium Prize Problems}, Clay Mathematics Institute (2006), 129--152.
+\bibitem{r12} D.~R.~T.~Jones, Two-loop diagrams in Yang--Mills theory, \emph{Nucl. Phys. B} \textbf{75} (1974), 531--538.
+\bibitem{lu} M.~L\"uscher, Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories, \emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
+\bibitem{r13} M.~L\"uscher, Properties and uses of the Wilson flow in lattice QCD, \emph{JHEP} \textbf{08} (2010), 071.
+\bibitem{mi} C.~Michael, The running coupling from lattice gauge theory, \emph{Phys. Lett. B} \textbf{283} (1992), 103, arXiv:hep-lat/9205010.
+\bibitem{r14} A.~A.~Migdal, Recursion equations in gauge field theories, \emph{Sov. Phys. JETP} \textbf{42} (1975), 413--418.
+\bibitem{r15} R.~L.~Mkrtchyan, The equivalence of $\mathrm{Sp}(2N)$ and $\mathrm{SO}(-2N)$ gauge theories, \emph{Phys. Lett. B} \textbf{105} (1981), 174--176.
+\bibitem{r16} R.~Narayanan and H.~Neuberger, Infinite $N$ phase transitions in continuum Wilson loop operators, \emph{JHEP} \textbf{03} (2006), 064.
+\bibitem{r17} K.~Osterwalder and R.~Schrader, Axioms for Euclidean Green's functions, \emph{Commun. Math. Phys.} \textbf{31} (1973), 83--112.
+\bibitem{r18} K.~Osterwalder and R.~Schrader, Axioms for Euclidean Green's functions. II, \emph{Commun. Math. Phys.} \textbf{42} (1975), 281--305.
+\bibitem{r19} K.~Osterwalder and E.~Seiler, Gauge field theories on a lattice, \emph{Ann. Phys.} \textbf{110} (1978), 440--471.
+\bibitem{r20} H.~D.~Politzer, Reliable perturbative results for strong interactions?, \emph{Phys. Rev. Lett.} \textbf{30} (1973), 1346--1349.
+\bibitem{ssv} S.~Schaefer, R.~Sommer and F.~Virotta, Critical slowing down and error analysis in lattice QCD simulations, \emph{Nucl. Phys. B} \textbf{845} (2011), 93--119.
+\bibitem{r21} K.~Symanzik, Continuum limit and improved action in lattice theories. I. Principles and $\varphi^4$ theory, \emph{Nucl. Phys. B} \textbf{226} (1983), 187--204.
+\bibitem{th} G.~'t~Hooft, Computation of the quantum effects due to a four-dimensional pseudoparticle, \emph{Phys. Rev. D} \textbf{14} (1976), 3432--3450.
+\bibitem{r22} P.~Vogel, Algebraic structures on modules of diagrams, \emph{J. Pure Appl. Algebra} \textbf{215} (2011), 1292--1339.
+\bibitem{r23} K.~G.~Wilson, Confinement of quarks, \emph{Phys. Rev. D} \textbf{10} (1974), 2445--2459.
+\bibitem{r24} E.~Witten, On quantum gauge theories in two dimensions, \emph{Commun. Math. Phys.} \textbf{141} (1991), 153--209.
+\bibitem{r25} B.~Zegarlinski, The strong decay to equilibrium for the stochastic dynamics of unbounded spin systems on a lattice, \emph{Commun. Math. Phys.} \textbf{175} (1996), 401--432.
+\end{thebibliography}
+
+\section*{License}
+\addcontentsline{toc}{section}{License}
+\noindent MIT License\par\smallskip
+\noindent Copyright (c) 2026 Roger Cooperman and A.E. Petrunina V.V.\par\smallskip
+{\small\noindent Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the ``Software''), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\par\smallskip
+\noindent The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\par\smallskip
+\noindent THE SOFTWARE IS PROVIDED ``AS IS'', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\par}
+
+\end{document}

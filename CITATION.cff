@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Yang-Mills Existence and Mass Gap: A Conditional Reduction of the Jaffe-Witten Problem to Four Open Inputs"
+authors:
+  - family-names: "Cooperman"
+    given-names: "Roger"
+    orcid: "https://orcid.org/0009-0009-5011-2135"
+  - name: "A.E. Petrunina V.V."
+    orcid: "https://orcid.org/0009-0002-4595-736X"
+version: "1.0.0"
+date-released: "2026-12-24"
+license: MIT
+# After publication, remove the leading "# " and fill in:
+# repository-code: "[GITHUB PLACEHOLDER]"
+# doi: "[DOI PLACEHOLDER]"
